@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero and the upper endpoint are permitted. The entries above the main diagonal are zero, and their positive real powers are zero.",
+      "clause": "pascal-matrix-and-entrywise-power",
+      "conclusion": "The determinant uses the square matrix of powered binomial entries at precisely the selected row and column indices.",
+      "definitions": "Natural binomial coefficients give the lower triangular Pascal entries. Lean casts the entries to real numbers and powers them independently.",
+      "dependencies": "The definition uses Mathlib natural binomial coefficients, the cast to the reals, real powers and the standard matrix constructor.",
+      "hypotheses": "The shared ambient bound restricts all selected indices to valid positions, and the exponent is strictly positive.",
+      "nonvacuity": "The matrix at ambient bound one supplies a strictly separated entry at row one and column zero for every positive exponent.",
+      "quantifiers": "The ambient bound ranges over all natural numbers and the exponent ranges over all reals subject to strict positivity.",
+      "scope_and_credit": "The finite matrix and entrywise powers come from the first revision attributed to VSP. The fixed Blueprint restates these definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column and last row may attain the lower and upper endpoints. At order zero there are no positions or pairs to check.",
+      "clause": "ordered-and-separated-indices",
+      "conclusion": "For positive order these premises select precisely the minors described by the source chain of strict inequalities and inclusive endpoint bounds.",
+      "definitions": "The functions alpha and beta list natural row and column indices. The natural codomain supplies the lower bound zero.",
+      "dependencies": "The correspondence uses the standard orders on finite index positions and on natural numbers, available in Mathlib.",
+      "hypotheses": "Each list increases strictly, each value is at most the ambient bound, and each column value is strictly smaller than every row value.",
+      "nonvacuity": "The rows three through five and columns zero through two at ambient bound five satisfy all the index requirements.",
+      "quantifiers": "The increasing and separation premises quantify over every pair of finite positions. Each bound applies at every position in its list.",
+      "scope_and_credit": "The pairwise separation is the explicitly displayed condition in VSP’s first revision. The bounds come from the original matrix range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the determinant equals the sole powered entry. At order zero the determinant equals one, which is strictly positive.",
+      "clause": "universal-strict-positivity",
+      "conclusion": "The ordinary real determinant must be strictly greater than zero. The Lean target asserts the proposition whose truth the source asks about.",
+      "definitions": "The array contains the powered binomial entries. Both index types of the Lean matrix are the finite type of the chosen order.",
+      "dependencies": "The target uses the determinant from Mathlib. The fixed Trureturing declaration provides the separate formal negation of the entire statement.",
+      "hypotheses": "The determinant conclusion follows as a proof obligation once the positive exponent, index bounds, strict ordering and separation hypotheses are supplied.",
+      "nonvacuity": "The Blueprint supplies an admissible order three instance with exponent one tenth. Its negative determinant refutes the universal proposition.",
+      "quantifiers": "The positivity is required for every ambient bound, every admissible minor of positive order and every positive real exponent.",
+      "scope_and_credit": "VSP posed the positivity question. Trureturing records the later counterexample as Theorem One Point Two in the fixed Blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict exponent premise excludes zero. The manuscript explicitly records the empty minor and its determinant.",
+      "clause": "real-exponent-and-empty-minor",
+      "conclusion": "The strict positivity condition holds automatically at order zero because one is positive. Thus the positive order question has the same truth value.",
+      "definitions": "A minor of order zero is a square matrix on the empty finite type. Its determinant is the empty product, equal to one.",
+      "dependencies": "Real powers and the finite matrix determinant come from Mathlib. The empty determinant has the usual multiplicative identity convention.",
+      "hypotheses": "The strictly positive exponent is required at every order. At order zero all increasing, bound and separation premises are vacuous.",
+      "nonvacuity": "There are admissible positive order choices, including the entry at row one and column zero for ambient bound one.",
+      "quantifiers": "Lean ranges over all real exponents and all natural minor orders, including zero, and imposes strict positivity of the exponent.",
+      "scope_and_credit": "VSP’s first revision displays nonempty lists. The frozen manuscript documents the automatically true extension to order zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8db5f1fb10d2771b5b9ee4bb6caaaad634d8953a02be079654b9c3ebc06bfe5",
+  "repository": "lean4human/L4H-20261212-041303-E59B-StrictPositivityOfSeparatedPascalHadamardMinors",
+  "reviewer_operation": "site-review-zaRzarGbAL050XxOHXKwmArWN2QMXpYNARlks8tPjFA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed dossier preserves VSP’s first revision with the author, question number and revision identifier. Its matrix definition, positive real exponent, ordered and strictly separated index lists, and strict positivity conclusion all appear in the frozen manuscript and target. The dossier and Blueprint confirm the same whole question. The manuscript records the true order zero case. The original matrix being totally nonnegative provides background about the specified family. The later nonvanishing question is a distinct inquiry.",
+  "source_digest": "cbf81e32abf2e5fffa91f642bded9e3e66da4581895910b32c4417f906bb5798",
+  "target_id": "proposition"
+}
