@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 0$ be an integer, and let $A=(\\binom{i}{j})_{0\\le i,j\\le n}$ be the lower triangular Pascal matrix, with $\\binom{i}{j}=0$ when $j>i$. For a positive real number $r$, form the entrywise power $A^{\\circ r}=(\\binom{i}{j}^{\\,r})_{0\\le i,j\\le n}$.",
+      "id": "pascal-matrix-and-entrywise-power",
+      "lean_fragment": "  ∀ (n k : ℕ) (alpha beta : Fin k → ℕ) (r : ℝ),\n    0 < r →\n    (∀ i j : Fin k, i < j → alpha i < alpha j) →\n    (∀ i j : Fin k, i < j → beta i < beta j) →\n    (∀ i : Fin k, alpha i ≤ n) →\n    (∀ i : Fin k, beta i ≤ n) →\n    (∀ i j : Fin k, beta j < alpha i) →\n    Matrix.det (Matrix.of fun i j => ((Nat.choose (alpha i) (beta j) : ℕ) : ℝ) ^ r) > 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row indices $\\alpha_1,\\ldots,\\alpha_k$ and column indices $\\beta_1,\\ldots,\\beta_k$ are integers with\n\n$$0\\le\\beta_1<\\cdots<\\beta_k<\\alpha_1<\\cdots<\\alpha_k\\le n.$$",
+      "id": "ordered-and-separated-indices",
+      "lean_fragment": "    (∀ i j : Fin k, i < j → alpha i < alpha j) →\n    (∀ i j : Fin k, i < j → beta i < beta j) →\n    (∀ i : Fin k, alpha i ≤ n) →\n    (∀ i : Fin k, beta i ≤ n) →\n    (∀ i j : Fin k, beta j < alpha i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n$ and $r$, does every square minor of $A^{\\circ r}$ whose column indices are all strictly smaller than its row indices have positive determinant? Equivalently, is\n\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}>0$$\n\nfor every positive integer $k$ and every pair of index lists satisfying the conditions below?",
+      "id": "universal-strict-positivity",
+      "lean_fragment": "Matrix.det (Matrix.of fun i j => ((Nat.choose (alpha i) (beta j) : ℕ) : ℝ) ^ r) > 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $r$ is real and $r>0$. The Lean formulation also includes the empty minor, whose determinant is one.",
+      "id": "real-exponent-and-empty-minor",
+      "lean_fragment": "  ∀ (n k : ℕ) (alpha beta : Fin k → ℕ) (r : ℝ),\n    0 < r →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c66d01e53a0e999e23060b1e80870961f0ffaa5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the universal positivity question using finite ordered index lists and the real determinant. The cited Trureturing theorem refutes it with an admissible minor of order three at exponent one tenth.",
+      "credit": "VSP posed the question in the first revision of MathOverflow question 515594 in 2026. The adapted text retains the Creative Commons Attribution ShareAlike license. The fixed Trureturing Blueprint records the subsequent formal counterexample.",
+      "motivation": "The question asks whether keeping every selected column index strictly below every selected row index ensures positive Pascal minors under every positive real entrywise power.",
+      "statement": "Let $n\\ge 0$ be an integer, and let $A=(\\binom{i}{j})_{0\\le i,j\\le n}$ be the lower triangular Pascal matrix, with $\\binom{i}{j}=0$ when $j>i$. For a positive real number $r$, form the entrywise power $A^{\\circ r}=(\\binom{i}{j}^{\\,r})_{0\\le i,j\\le n}$.\n\nFor every such $n$ and $r$, does every square minor of $A^{\\circ r}$ whose column indices are all strictly smaller than its row indices have positive determinant? Equivalently, is\n\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}>0$$\n\nfor every positive integer $k$ and every pair of index lists satisfying the conditions below?",
+      "title": "Strict positivity of separated minors in Hadamard powers of the Pascal matrix"
+    },
+    "zh": {
+      "contribution": "形式化目标用有限的有序指标列与实数行列式表述这个全称正性问题。所引 Trureturing 定理用符合指标条件的三阶子式，在十分之一指数处给出反例。",
+      "credit": "VSP 于二〇二六年在 MathOverflow 第五一五五九四题首版提出此问。改写沿用知识共享署名相同方式共享许可，后续形式化反例由固定版本的 Trureturing Blueprint 记录。",
+      "motivation": "这道题询问，若每个选定的列指标都严格小于每个选定的行指标，帕斯卡矩阵在取任意正实数逐项幂后，相应子式是否仍然严格为正。",
+      "statement": "设 $n\\ge 0$ 为整数，$A=(\\binom{i}{j})_{0\\le i,j\\le n}$ 为下三角帕斯卡矩阵，其中 $j>i$ 时 $\\binom{i}{j}=0$。对正实数 $r$，取其逐项幂 $A^{\\circ r}=(\\binom{i}{j}^{\\,r})_{0\\le i,j\\le n}$。\n\n对每个这样的 $n$ 和 $r$，若一个方形子矩阵的每个列指标都严格小于每个行指标，其行列式是否严格为正？等价地，对每个正整数 $k$ 和满足下述条件的两列指标，是否总有\n\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}>0\\;?$$",
+      "title": "帕斯卡矩阵逐项幂中行列指标严格分离的子式是否严格为正"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-041303-E59B-StrictPositivityOfSeparatedPascalHadamardMinors",
+  "review_scope": {
+    "boundary_cases": "The matrix includes indices from zero through the ambient bound. Lean admits an order zero minor with determinant one. The index premises there hold vacuously.",
+    "correspondence": {
+      "conclusion": "The determinant of the selected matrix of powered binomial entries must be strictly greater than zero for each admissible choice.",
+      "correspondence": "At positive order, the finite positions enumerate the source lists. With both lists increasing, pairwise separation is equivalent to the largest column index lying below the smallest row index.",
+      "definitions": "Lean uses natural binomial coefficients, casts each entry to the reals, takes the real power, forms the square submatrix and applies the real determinant.",
+      "hypotheses": "Both natural index lists are strictly increasing and bounded above by the same ambient bound. Every column index is less than every row index, and the exponent is a positive real number.",
+      "reviewer": "site-review-zaRzarGbAL050XxOHXKwmArWN2QMXpYNARlks8tPjFA",
+      "scope": "The frozen proposition represents the first revision cited under VSP. Blueprint Definition One Point One formalizes that question and Theorem One Point Two gives its later refutation. The appended nonvanishing question has a separate scope.",
+      "source_statement": "VSP asks in the first revision of MathOverflow question 515594 whether every strictly separated Pascal minor has positive determinant under every positive real entrywise power."
+    },
+    "dependencies": "The frozen target uses Mathlib for natural binomial coefficients, real powers, finite matrices and determinants. The separate solution cites the pinned Trureturing theorem for its negation.",
+    "domains": "The ambient bound and minor order are natural numbers. Both lists map finite ordered positions to natural indices. The powered entries and determinant are real.",
+    "nonvacuity": "At ambient bound one, row one and column zero are an admissible minor of order one for every positive real exponent.",
+    "preparer": "site-publication-0c66d01e53a0e999e23060b1e80870961f0ffaa5",
+    "reviewer": "site-review-zaRzarGbAL050XxOHXKwmArWN2QMXpYNARlks8tPjFA",
+    "source_sha256": "cbf81e32abf2e5fffa91f642bded9e3e66da4581895910b32c4417f906bb5798",
+    "target_digest": "ae570bb7909023601dce030fc4bb04cbbc7b6cfb8e7064f21d45a2428ba59fa2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "VSP"
+    ],
+    "locator": "MathOverflow question 515594, revision one, the question asking whether all minors with strictly separated column and row indices have positive determinant for every positive real exponent.",
+    "path": "README.md",
+    "prior_credit": "VSP posed the question on MathOverflow in 2026. Trureturing later gave a formal counterexample with a minor of order three and exponent one tenth. The question is adapted under Creative Commons Attribution-ShareAlike 4.0 International.",
+    "revision": "0c66d01e53a0e999e23060b1e80870961f0ffaa5",
+    "sha256": "cbf81e32abf2e5fffa91f642bded9e3e66da4581895910b32c4417f906bb5798"
+  },
+  "source_digest": "cbf81e32abf2e5fffa91f642bded9e3e66da4581895910b32c4417f906bb5798",
+  "sources": {
+    "README.md": {
+      "sha256": "cbf81e32abf2e5fffa91f642bded9e3e66da4581895910b32c4417f906bb5798"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (alpha beta : Fin k → ℕ) (r : ℝ),\n    0 < r →\n    (∀ i j : Fin k, i < j → alpha i < alpha j) →\n    (∀ i j : Fin k, i < j → beta i < beta j) →\n    (∀ i : Fin k, alpha i ≤ n) →\n    (∀ i : Fin k, beta i ≤ n) →\n    (∀ i j : Fin k, beta j < alpha i) →\n    Matrix.det (Matrix.of fun i j => ((Nat.choose (alpha i) (beta j) : ℕ) : ℝ) ^ r) > 0\n",
+    "state": "preparing",
+    "target_digest": "ae570bb7909023601dce030fc4bb04cbbc7b6cfb8e7064f21d45a2428ba59fa2"
+  },
+  "target_id": "proposition"
+}
